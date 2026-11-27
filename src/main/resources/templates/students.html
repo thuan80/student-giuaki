@@ -4,26 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý sinh viên - Portal</title>
-    <!-- Font & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         :root {
-            --primary: #4338ca;
-            --primary-hover: #3730a3;
-            --primary-light: #eef2ff;
-            --bg-page: #f8fafc;
-            --card-bg: #ffffff;
-            --border-subtle: #e2e8f0;
-            --text-title: #0f172a;
+            --bg-page: #f4f6f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --navy-700: #334155;
+            --gold-500: #c89d3c;
+            --gold-100: #fef9ec;
+            --accent-blue: #2563eb;
+            --accent-blue-soft: #eff6ff;
+            --border-light: #e2e8f0;
+            --border-soft: #f1f5f9;
+            --text-primary: #0f172a;
             --text-body: #334155;
             --text-muted: #64748b;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.05);
-            --radius-lg: 14px;
+            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 30px -5px rgba(15, 23, 42, 0.05);
+            --shadow-btn: 0 4px 12px rgba(15, 23, 42, 0.15);
+            --radius-xl: 18px;
+            --radius-lg: 12px;
             --radius-md: 10px;
         }
 
@@ -36,80 +42,125 @@
         body {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-page);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(200, 157, 60, 0.06) 0px, transparent 45%),
+                radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 45%);
             color: var(--text-body);
-            padding: 32px 24px;
+            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
+        /* ===== Top Luxury Navbar ===== */
+        .top-bar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 24px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
         }
 
-        /* App Bar */
-        .app-header {
+        .top-bar-inner {
+            max-width: 1300px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 28px;
+            gap: 16px;
         }
+
         .header-title {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
+
         .header-logo {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, #4f46e5, #4338ca);
-            color: #fff;
-            border-radius: 12px;
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0f172a;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-        }
-        h1 {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--text-title);
-            letter-spacing: -0.02em;
-        }
-        .header-desc {
-            font-size: 13px;
-            color: var(--text-muted);
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
         }
 
-        /* Toast thông báo */
+        h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .header-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 18px;
+            border-radius: 999px;
+        }
+
+        .stat-pill-label {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .stat-pill-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f3d27a;
+        }
+
+        /* ===== Main Container ===== */
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 30px 24px 48px;
+        }
+
+        /* ===== Toast Notification ===== */
         #message {
             position: fixed;
             top: 24px;
             right: 24px;
-            padding: 12px 20px;
+            padding: 13px 20px;
             border-radius: var(--radius-md);
             font-size: 14px;
             font-weight: 600;
             display: none;
             z-index: 9999;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            animation: slideIn 0.25s ease-out;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+            animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         #message.ok {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: #ecfdf5;
+            gap: 10px;
+            background: #ffffff;
             color: #065f46;
             border: 1px solid #a7f3d0;
+            border-left: 4px solid #10b981;
         }
+
         #message.error {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: #fef2f2;
+            gap: 10px;
+            background: #ffffff;
             color: #991b1b;
             border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
         }
 
         @keyframes slideIn {
@@ -117,7 +168,7 @@
             to { transform: translateX(0); opacity: 1; }
         }
 
-        /* Grid chia layout */
+        /* ===== Grid Layout ===== */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 340px 1fr;
@@ -125,32 +176,46 @@
             align-items: start;
         }
 
-        @media (max-width: 980px) {
+        @media (max-width: 1000px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* Thẻ Card */
+        /* ===== Cards ===== */
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 26px;
+            box-shadow: var(--shadow-card);
         }
 
         .card-title {
             font-size: 16px;
             font-weight: 700;
-            color: var(--text-title);
-            margin-bottom: 20px;
+            color: var(--text-primary);
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-soft);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        /* Form bên trái */
+        .card-title i {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--gold-100);
+            color: #b4821c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        /* ===== Form ===== */
         form.student-form {
             display: flex;
             flex-direction: column;
@@ -164,27 +229,33 @@
         }
 
         .form-group label {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            color: var(--text-title);
+            color: var(--navy-700);
+            letter-spacing: 0.01em;
         }
 
         form.student-form input {
             width: 100%;
-            padding: 10px 14px;
+            padding: 11px 14px;
             font-size: 14px;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-light);
             border-radius: var(--radius-md);
             outline: none;
-            background: #fcfcfd;
-            transition: all 0.15s ease;
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            transition: all 0.18s ease;
             font-family: inherit;
         }
 
+        form.student-form input::placeholder {
+            color: #94a3b8;
+        }
+
         form.student-form input:focus {
-            border-color: var(--primary);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            border-color: var(--navy-900);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
         }
 
         .form-actions {
@@ -193,51 +264,62 @@
             margin-top: 8px;
         }
 
-        /* Buttons */
+        /* ===== Buttons ===== */
         button {
             cursor: pointer;
             border: none;
             border-radius: var(--radius-md);
-            padding: 10px 16px;
+            padding: 11px 18px;
             font-size: 14px;
             font-weight: 600;
             font-family: inherit;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            transition: all 0.15s ease;
+            gap: 8px;
+            transition: all 0.18s ease;
         }
 
         button.primary {
-            background: var(--primary);
-            color: #fff;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
             flex: 1;
+            box-shadow: var(--shadow-btn);
         }
+
         button.primary:hover {
-            background: var(--primary-hover);
-            box-shadow: 0 4px 10px rgba(67, 56, 202, 0.25);
+            background: linear-gradient(135deg, #1e293b, #334155);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+        }
+
+        button.primary:active {
+            transform: translateY(0);
         }
 
         button.secondary {
-            background: #f1f5f9;
-            color: var(--text-body);
-            border: 1px solid var(--border-subtle);
-        }
-        button.secondary:hover {
-            background: #e2e8f0;
+            background: #ffffff;
+            color: var(--navy-700);
+            border: 1px solid var(--border-light);
         }
 
-        /* Thanh tìm kiếm */
+        button.secondary:hover {
+            background: var(--bg-subtle);
+            border-color: #cbd5e1;
+        }
+
+        /* ===== Toolbar ===== */
         .toolbar {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
         }
+
         .search-box {
             position: relative;
             flex: 1;
         }
+
         .search-box i {
             position: absolute;
             left: 14px;
@@ -246,28 +328,36 @@
             color: var(--text-muted);
             font-size: 15px;
         }
+
         .toolbar input {
             width: 100%;
-            padding: 10px 14px 10px 38px;
+            padding: 11px 14px 11px 40px;
             font-size: 14px;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-light);
             border-radius: var(--radius-md);
             outline: none;
-            background: #fcfcfd;
+            background: var(--bg-subtle);
+            color: var(--text-primary);
             font-family: inherit;
-            transition: all 0.15s ease;
-        }
-        .toolbar input:focus {
-            border-color: var(--primary);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            transition: all 0.18s ease;
         }
 
-        /* Bảng dữ liệu */
+        .toolbar input::placeholder {
+            color: #94a3b8;
+        }
+
+        .toolbar input:focus {
+            border-color: var(--navy-900);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+        }
+
+        /* ===== Table ===== */
         .table-wrapper {
             overflow-x: auto;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            background: #ffffff;
         }
 
         table {
@@ -279,107 +369,206 @@
         th {
             background: #f8fafc;
             color: var(--text-muted);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-subtle);
+            letter-spacing: 0.06em;
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--border-light);
+            white-space: nowrap;
         }
 
         td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #f1f5f9;
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--border-soft);
             font-size: 14px;
             vertical-align: middle;
+            color: var(--text-body);
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
-        tr:hover td {
-            background-color: #fafbfc;
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover td {
+            background-color: #f8fafc;
         }
 
         .student-cell {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
+
         .avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--primary-light);
-            color: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .student-name {
+            color: var(--text-primary);
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .badge-code {
             background: #f1f5f9;
-            color: #475569;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-family: monospace;
+            color: var(--navy-800);
+            padding: 4px 10px;
+            border-radius: 7px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 12px;
             font-weight: 600;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid #e2e8f0;
         }
 
         .badge-class {
-            background: #eff6ff;
-            color: #2563eb;
-            padding: 4px 8px;
-            border-radius: 6px;
+            background: var(--gold-100);
+            color: #9a6b10;
+            padding: 4px 10px;
+            border-radius: 7px;
             font-size: 12px;
             font-weight: 600;
+            border: 1px solid rgba(200, 157, 60, 0.25);
         }
 
         td.actions {
             display: flex;
-            gap: 6px;
+            gap: 8px;
         }
 
         button.action-btn {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             padding: 0;
-            border-radius: 8px;
-            background: #fff;
-            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            font-size: 13px;
         }
+
         button.action-btn.edit {
-            color: #d97706;
+            color: #b45309;
         }
+
         button.action-btn.edit:hover {
-            background: #fef3c7;
-            border-color: #fde68a;
+            background: #fffbeb;
+            border-color: #fcd34d;
         }
+
         button.action-btn.danger {
             color: #dc2626;
         }
+
         button.action-btn.danger:hover {
-            background: #fee2e2;
+            background: #fef2f2;
             border-color: #fca5a5;
         }
 
         .empty-row td {
             text-align: center;
             color: var(--text-muted);
-            padding: 40px;
+            padding: 48px;
+        }
+
+        /* ===== Custom Delete Dialog ===== */
+        .dialog-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .dialog-box {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            max-width: 390px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.2);
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dialog-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #fef2f2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+            border: 1px solid #fecaca;
+        }
+
+        .dialog-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .dialog-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .dialog-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dialog-actions button {
+            flex: 1;
+            padding: 11px;
+        }
+
+        .dialog-actions .btn-danger {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .dialog-actions .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- Header -->
-    <header class="app-header">
+<header class="top-bar">
+    <div class="top-bar-inner">
         <div class="header-title">
             <div class="header-logo"><i class="bi bi-mortarboard-fill"></i></div>
             <div>
@@ -387,21 +576,26 @@
                 <div class="header-desc">Hệ thống theo dõi và cập nhật hồ sơ sinh viên</div>
             </div>
         </div>
-    </header>
+        <div class="stat-pill">
+            <span class="stat-pill-label">Tổng sinh viên</span>
+            <span class="stat-pill-value" id="totalStudents">0</span>
+        </div>
+    </div>
+</header>
 
-    <!-- Toast message -->
+<div class="container">
     <div id="message"></div>
 
     <div class="dashboard-grid">
-        <!-- Cột trái: Form nhập -->
+        <!-- Form -->
         <div class="card">
             <div class="card-title">
-                <i class="bi bi-person-lines-fill text-primary"></i>
+                <i class="bi bi-person-lines-fill"></i>
                 <span id="formTitle">Thêm sinh viên</span>
             </div>
             <form class="student-form" id="studentForm" onsubmit="return submitForm(event)">
                 <input type="hidden" id="studentId">
-                
+
                 <div class="form-group">
                     <label>Mã sinh viên *</label>
                     <input type="text" id="studentCode" placeholder="VD: SV001" required>
@@ -436,9 +630,8 @@
             </form>
         </div>
 
-        <!-- Cột phải: Tìm kiếm & Bảng danh sách -->
+        <!-- Table -->
         <div class="card">
-            <!-- Toolbar -->
             <div class="toolbar">
                 <div class="search-box">
                     <i class="bi bi-search"></i>
@@ -452,7 +645,6 @@
                 </button>
             </div>
 
-            <!-- Bảng -->
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -500,40 +692,51 @@
             const res = await fetch(url);
             if (!res.ok) throw new Error('Không tải được danh sách sinh viên');
             const students = await res.json();
+            document.getElementById('totalStudents').textContent = students.length;
             renderTable(students);
         } catch (err) {
             showMessage(err.message, true);
         }
     }
 
+    const avatarColors = [
+        ['#eef2ff', '#3730a3'],
+        ['#fef3c7', '#92400e'],
+        ['#ecfdf5', '#065f46'],
+        ['#eff6ff', '#1e40af'],
+        ['#fdf2f8', '#9d174d'],
+        ['#f5f3ff', '#5b21b6']
+    ];
+
     function renderTable(students) {
         const tbody = document.getElementById('studentTableBody');
         tbody.innerHTML = '';
 
         if (!students || students.length === 0) {
-            tbody.innerHTML = '<tr class="empty-row"><td colspan="6"><i class="bi bi-inbox" style="font-size: 28px; display:block; margin-bottom: 6px; opacity: 0.5;"></i>Không có sinh viên nào</td></tr>';
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="6"><i class="bi bi-inbox" style="font-size: 30px; display:block; margin-bottom: 8px; opacity: 0.4;"></i>Không có sinh viên nào</td></tr>';
             return;
         }
 
-        students.forEach(s => {
+        students.forEach((s, idx) => {
             const initial = s.fullName ? s.fullName.trim().charAt(0).toUpperCase() : 'S';
+            const color = avatarColors[idx % avatarColors.length];
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><span class="badge-code">${escapeHtml(s.studentCode)}</span></td>
                 <td>
                     <div class="student-cell">
-                        <div class="avatar">${initial}</div>
-                        <strong>${escapeHtml(s.fullName)}</strong>
+                        <div class="avatar" style="background: ${color[0]}; color: ${color[1]};">${initial}</div>
+                        <span class="student-name">${escapeHtml(s.fullName)}</span>
                     </div>
                 </td>
                 <td style="color: var(--text-muted);">${escapeHtml(s.email)}</td>
-                <td style="color: var(--text-muted);">${escapeHtml(s.phone || '-')}</td>
-                <td>${s.className ? `<span class="badge-class">${escapeHtml(s.className)}</span>` : '-'}</td>
+                <td style="color: var(--text-muted);">${escapeHtml(s.phone || '—')}</td>
+                <td>${s.className ? `<span class="badge-class">${escapeHtml(s.className)}</span>` : '—'}</td>
                 <td class="actions" style="justify-content: flex-end;">
                     <button class="action-btn edit" title="Chỉnh sửa" onclick='editStudent(${JSON.stringify(s)})'>
                         <i class="bi bi-pencil-fill"></i>
                     </button>
-                    <button class="action-btn danger" title="Xóa" onclick="deleteStudent('${s.id}')">
+                    <button class="action-btn danger" title="Xóa" onclick="confirmDelete('${s.id}')">
                         <i class="bi bi-trash3-fill"></i>
                     </button>
                 </td>
@@ -608,8 +811,26 @@
         return false;
     }
 
-    async function deleteStudent(id) {
-        if (!confirm('Bạn có chắc muốn xóa sinh viên này?')) return;
+    function confirmDelete(id) {
+        const overlay = document.createElement('div');
+        overlay.className = 'dialog-overlay';
+        overlay.innerHTML = `
+            <div class="dialog-box">
+                <div class="dialog-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                <div class="dialog-title">Xác nhận xóa</div>
+                <div class="dialog-desc">Bạn có chắc muốn xóa sinh viên này?<br>Hành động này không thể hoàn tác.</div>
+                <div class="dialog-actions">
+                    <button class="secondary" onclick="this.closest('.dialog-overlay').remove()">Hủy bỏ</button>
+                    <button class="btn-danger" onclick="doDelete('${id}', this)">Xóa ngay</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+    }
+
+    async function doDelete(id, btn) {
+        btn.closest('.dialog-overlay').remove();
         try {
             const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
             if (!res.ok) throw new Error('Xóa sinh viên thất bại');
